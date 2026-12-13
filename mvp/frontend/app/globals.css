@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ---------- Oceanic Minimalism (crew travel app) ----------
+   Balance: ~70% neutrals (arctic, white, slate), ~20% deep navy, ~10% teal/maritime accents. */
+@theme {
+  --color-navy: #0b1f33;
+  --color-navy-700: #132f4c;
+  --color-maritime: #146c94;
+  --color-teal: #19a7a0;
+  --color-arctic: #f8fafc;
+  --font-sans: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Manrope Variable", Manrope, "Inter Variable", system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(11 31 51 / 0.04), 0 8px 24px -14px rgb(11 31 51 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(11 31 51 / 0.05), 0 18px 36px -18px rgb(11 31 51 / 0.24);
+  --ease-ocean: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 280ms var(--ease-ocean) both;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-40px); }
+  }
+}
+
+body {
+  @apply bg-arctic text-navy antialiased;
+  font-feature-settings: "cv11", "ss01"; /* Inter: single-storey a, open digits */
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+@layer components {
+.field {
+  @apply min-h-11 w-full rounded-[10px] border border-slate-200 bg-white px-3.5 py-2.5 text-[15px] text-navy outline-none transition duration-200 ease-ocean placeholder:text-slate-400 hover:border-slate-300 focus:border-teal focus:ring-4 focus:ring-teal/15;
+}
+.label {
+  @apply mb-1.5 block text-[13px] font-medium text-slate-600;
+}
+.btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-navy px-5 text-sm font-semibold text-white shadow-soft transition duration-200 ease-ocean hover:bg-navy-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-ghost {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-slate-200 bg-white px-5 text-sm font-semibold text-navy transition duration-200 ease-ocean hover:border-slate-300 hover:bg-arctic disabled:opacity-50;
+}
+.field-select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
+}
+.card {
+  @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-soft;
+}
+.card-lift {
+  @apply transition duration-200 ease-ocean hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lift motion-reduce:transform-none;
+}
+.muted {
+  @apply text-slate-500;
+}
+.alert {
+  @apply rounded-[10px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800;
+}
+}
+
+.app :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Bridge console design system ---------- */
+.bridge {
+  --b-canvas: #f4f7f9;
+  --b-card: #ffffff;
+  --b-inner: #f1f5f9;
+  --b-border: #e2e8f0;
+  --b-text: #0f172a;
+  --b-muted: #64748b;
+  --b-accent: #0284c7;
+  --b-safe: #10b981;
+  --b-caution: #f59e0b;
+  --b-danger: #ef4444;
+  --b-port: #ef4444;
+  --b-stbd: #10b981;
+  --b-on-accent: #ffffff;
+}
+.bridge[data-mode="night"] {
+  --b-canvas: #090d16;
+  --b-card: #111827;
+  --b-inner: #0b1220;
+  --b-border: #1f2937;
+  --b-text: #e2e8f0;
+  --b-muted: #94a3b8;
+  --b-accent: #38bdf8;
+  --b-on-accent: #04121f;
+}
+/* Red-shift: every pixel becomes red at its own brightness (#FF3B30 monochrome), protecting night vision. */
+.bridge[data-redshift="true"] {
+  filter: url(#redshift);
+}
+
+@theme inline {
+  --color-b-canvas: var(--b-canvas);
+  --color-b-card: var(--b-card);
+  --color-b-inner: var(--b-inner);
+  --color-b-border: var(--b-border);
+  --color-b-text: var(--b-text);
+  --color-b-muted: var(--b-muted);
+  --color-b-accent: var(--b-accent);
+  --color-b-safe: var(--b-safe);
+  --color-b-caution: var(--b-caution);
+  --color-b-danger: var(--b-danger);
+  --color-b-on-accent: var(--b-on-accent);
+  --font-ui: "Inter Variable", Inter, "SF Pro Display", "Segoe UI Variable", system-ui, sans-serif;
+  --font-tele: "JetBrains Mono", "SF Mono", ui-monospace, Consolas, monospace;
+  --ease-bridge: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer components {
+.b-card {
+  @apply rounded-2xl border border-b-border bg-b-card p-5 transition-colors duration-200 ease-bridge xl:p-6;
+}
+.b-label {
+  @apply text-[11px] font-semibold uppercase tracking-[0.06em] text-b-muted;
+}
+.b-num {
+  @apply font-tele text-[28px] leading-none font-bold tabular-nums xl:text-[36px];
+}
+.b-ctl {
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[10px] border border-b-border bg-b-inner px-3 text-sm font-semibold text-b-text transition-colors duration-200 ease-bridge hover:border-b-accent disabled:cursor-not-allowed disabled:opacity-40;
+}
+.b-ctl[aria-pressed="true"],
+.b-ctl[aria-selected="true"] {
+  @apply border-b-accent bg-b-accent text-b-on-accent;
+}
+.b-pill {
+  @apply inline-flex items-center rounded-md px-2 py-0.5 font-tele text-[11px] font-bold tracking-[0.06em];
+}
+}
+.bridge :focus-visible {
+  outline: 2px solid var(--b-accent);
+  outline-offset: 2px;
+}
+@keyframes radar {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+.radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: radar 1.8s var(--ease-bridge) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar::after { animation: none; }
+}
