@@ -66,6 +66,11 @@ export function TopBar() {
           <span className="h-1.5 w-1.5 rounded-full bg-teal" />
           Demo<span className="hidden sm:inline"> · simulated payments</span>
         </span>
+        <a href="/Marine_Book_Functional_MVP_8_Slides.pptx" download
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-4 text-xs font-semibold text-white transition duration-200 ease-ocean hover:bg-maritime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
+          <Icon name="download" className="h-4 w-4" />
+          <span className="hidden sm:inline">Download</span> PPT
+        </a>
       </div>
     </header>
   );
